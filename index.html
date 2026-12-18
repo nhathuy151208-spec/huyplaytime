@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06161a">
+<meta name="mobile-web-app-capable" content="yes">
+<title>HUY PLAYTIME</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#06161a;--bg2:#0a2328;--card:#0d2a30;--card2:#12373f;--line:rgba(125,255,178,.14);--g:#7dffb2;--g2:#3ddc97;--text:#fff;--mut:#8fb5b3;--red:#ff6b81;--amber:#ffc857}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+body{min-height:100vh;min-height:100dvh;padding-bottom:calc(88px + env(safe-area-inset-bottom));
+background:radial-gradient(900px 500px at 85% -10%,rgba(61,220,151,.18),transparent 60%),radial-gradient(700px 500px at -10% 5%,rgba(30,120,140,.28),transparent 60%),var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:rgba(6,22,26,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px}
+.lg{font-size:26px}
+.brand{font-weight:900;letter-spacing:1.5px;background:linear-gradient(90deg,#fff,var(--g));-webkit-background-clip:text;background-clip:text;color:transparent;font-size:18px}
+.tag{font-size:11px;color:var(--mut)}
+.pill{font-size:12px;font-weight:700;padding:6px 10px;border-radius:99px;background:rgba(125,255,178,.12);color:var(--g);border:1px solid var(--line);white-space:nowrap}
+.pill.on{background:rgba(125,255,178,.2);animation:pulse 1.6s infinite}
+main{max-width:720px;margin:0 auto;padding:14px 14px 0}
+.page{display:none}
+.page.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(125,255,178,.35)}50%{box-shadow:0 0 0 7px rgba(125,255,178,0)}}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.card{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:12px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.hero{text-align:center;padding:22px 16px;background:linear-gradient(160deg,#124a45,#0a2a30 70%);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:auto -40px -60px auto;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(125,255,178,.25),transparent 65%)}
+.lbl{font-size:11px;letter-spacing:1.2px;color:var(--mut);font-weight:700;text-transform:uppercase}
+.big{font-size:clamp(34px,11vw,54px);font-weight:900;color:var(--g);margin:6px 0 2px;font-variant-numeric:tabular-nums;text-shadow:0 0 24px rgba(125,255,178,.35)}
+.sub{font-size:13px;color:var(--mut)}
+.live-add{font-size:13px;color:var(--amber);min-height:18px;margin-top:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid2 .card{margin-bottom:12px}
+.stat .val{font-size:22px;font-weight:800;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.timer{text-align:center;transition:box-shadow .3s,border-color .3s}
+.timer.on{border-color:var(--g);box-shadow:0 0 0 1px rgba(125,255,178,.4),0 0 40px rgba(125,255,178,.18)}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--mut)}
+.dot{width:10px;height:10px;border-radius:50%;background:#52706f}
+.timer.on .dot{background:var(--g);animation:pulse 1.4s infinite}
+.timer.on .status{color:var(--g)}
+.clock{font-size:clamp(46px,15vw,78px);font-weight:900;margin:8px 0 2px;font-variant-numeric:tabular-nums;letter-spacing:1px}
+.timer.on .clock{text-shadow:0 0 26px rgba(125,255,178,.45)}
+.live{font-size:16px;color:var(--mut)}
+.live b{color:var(--g);font-size:22px}
+.since{font-size:12px;color:var(--mut);margin:6px 0 14px;min-height:16px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.btn{border:0;border-radius:16px;min-height:56px;padding:0 14px;font-weight:800;letter-spacing:.5px;cursor:pointer;transition:transform .08s,opacity .2s,filter .2s}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.3;pointer-events:none}
+.btn.primary{background:linear-gradient(135deg,var(--g),var(--g2));color:#04201a}
+.btn.danger{background:linear-gradient(135deg,#ff8a9b,#ff5370);color:#2a0710}
+.btn.ghost{background:rgba(125,255,178,.08);border:1px solid var(--line);color:var(--g)}
+.btn.wide{width:100%;margin-top:10px}
+.btn.small{min-height:42px;font-size:13px;border-radius:12px}
+.link{background:none;border:0;color:var(--mut);text-decoration:underline;font-size:13px;padding:10px;cursor:pointer}
+.tools{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.banner{background:rgba(255,200,87,.1);border:1px solid rgba(255,200,87,.4);color:var(--amber);border-radius:14px;padding:10px 12px;font-size:13px;text-align:left;margin-bottom:12px}
+.banner button{margin-top:8px}
+.pay{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pay .val{font-size:20px;font-weight:800;margin-top:4px}
+.chip{background:rgba(125,255,178,.12);color:var(--g);padding:8px 12px;border-radius:99px;font-size:13px;font-weight:700;white-space:nowrap}
+.chip.hot{background:var(--g);color:#04201a}
+.seg{display:flex;gap:6px;background:rgba(0,0,0,.25);padding:4px;border-radius:14px;margin:4px 0 12px;overflow-x:auto}
+.seg button{flex:1;min-width:max-content;background:none;border:0;border-radius:10px;padding:10px 12px;color:var(--mut);font-weight:700;font-size:13px;cursor:pointer}
+.seg button.on{background:var(--card2);color:var(--g)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.filters .seg{margin:0;flex:1 1 100%}
+.mrow{display:flex;gap:8px;align-items:center;flex:1 1 100%}
+.mrow input{flex:1}
+.gh{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:800;color:var(--g);margin:16px 4px 6px;letter-spacing:.3px}
+.gh span:last-child{color:var(--mut);font-weight:600}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px}
+.r-time{font-weight:800;font-size:15px}
+.r-sub{font-size:12px;color:var(--mut);margin-top:3px}
+.r-side{text-align:right;display:flex;flex-direction:column;gap:5px;align-items:flex-end}
+.r-money{font-weight:900;color:var(--g);font-size:16px;font-variant-numeric:tabular-nums}
+.badge{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:99px}
+.badge.paid{background:rgba(125,255,178,.15);color:var(--g)}
+.badge.unpaid{background:rgba(255,200,87,.15);color:var(--amber)}
+.del{background:none;border:0;color:var(--mut);font-size:12px;text-decoration:underline;padding:2px 0;cursor:pointer}
+.empty{text-align:center;color:var(--mut);padding:30px 10px;font-size:14px}
+h2{font-size:18px;margin:6px 2px 12px}
+h3{margin:0 0 8px;font-size:19px}
+.mut{color:var(--mut);font-size:13px;line-height:1.5}
+.warn{color:var(--amber);font-size:13px}
+label{display:block;font-size:12px;font-weight:700;color:var(--mut);margin:14px 0 6px;letter-spacing:.4px}
+input,select,textarea{width:100%;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:12px;padding:13px;color:#fff;outline:none;color-scheme:dark}
+input:focus,select:focus,textarea:focus{border-color:var(--g)}
+textarea{min-height:140px;resize:vertical;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.payTotal{font-size:42px;font-weight:900;color:var(--g);text-align:center;margin:10px 0 2px}
+.opt{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;cursor:pointer}
+.opt span{font-size:12px;color:var(--mut)}
+.chartwrap{overflow:hidden}
+.chartwrap svg{width:100%;height:auto;display:block}
+.bar{fill:url(#bg)}
+.bar.today{fill:var(--amber)}
+.axis{fill:var(--mut);font-size:9.5px}
+.grid{stroke:rgba(255,255,255,.08);stroke-width:1}
+.tip{font-size:13px;color:var(--g);text-align:center;min-height:20px;margin-top:6px}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;background:rgba(6,22,26,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.nav-in{display:flex;width:100%;max-width:720px}
+.nav button{flex:1;background:none;border:0;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:700;padding:6px 0;border-radius:12px;cursor:pointer;transition:color .2s}
+.nav button span{font-size:20px;filter:grayscale(1);opacity:.7;transition:transform .2s}
+.nav button.on{color:var(--g)}
+.nav button.on span{filter:none;opacity:1;transform:translateY(-2px)}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.65);display:none;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}
+.sheet{width:100%;max-width:560px;background:var(--bg2);border:1px solid var(--line);border-radius:26px 26px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:92vh;max-height:92dvh;overflow:auto;animation:up .25s ease}
+@media(min-width:700px){.modal{align-items:center}.sheet{border-radius:26px}}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#10343a;border:1px solid var(--g);color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;z-index:60;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.err{border-color:var(--red)}
+.fatal{position:fixed;inset:0;z-index:99;background:var(--bg);padding:30px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.sdot{width:10px;height:10px;border-radius:50%;background:#52706f;display:inline-block;flex:none}
+.sdot.ok{background:var(--g)}
+.sdot.sync{background:var(--amber);animation:pulse 1s infinite}
+.sdot.err{background:var(--red)}
+.hr{display:flex;align-items:center;gap:10px}
+.chk{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:#fff;letter-spacing:0;font-weight:600;margin:10px 0;cursor:pointer}
+.chk input{width:22px;height:22px;flex:none;margin:0;accent-color:#3ddc97}
+.status-line{font-size:13px;color:var(--mut);margin:10px 0 0;line-height:1.5;word-break:break-word}
+.sep{height:1px;background:var(--line);margin:18px 0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="logo"><span class="lg">🎮</span><div><div class="brand">HUY PLAYTIME</div><div class="tag">Giờ chơi &amp; công nợ</div></div></div>
+  <div class="hr"><span class="sdot" id="syncDot" hidden></span><div class="pill" id="topPill">Đang nghỉ</div></div>
+</header>
+
+<main>
+  <!-- TRANG CHỦ -->
+  <section class="page active" id="page-home">
+    <div class="card hero">
+      <div class="lbl">Tổng tiền Huy đang nợ</div>
+      <div class="big" id="hDebt">0đ</div>
+      <div class="sub" id="hDebtSub"></div>
+      <div class="live-add" id="hDebtLive"></div>
+    </div>
+    <div class="grid2">
+      <div class="card stat"><div class="lbl">Giờ chưa thanh toán</div><div class="val" id="hHours">0g 00p</div><div class="sub" id="hHoursSub"></div></div>
+      <div class="card stat"><div class="lbl">Tổng số buổi chơi</div><div class="val" id="hCount">0</div><div class="sub" id="hCountSub"></div></div>
+    </div>
+    <div class="card timer" id="timerCard">
+      <div class="banner" id="gapBanner" hidden></div>
+      <div class="status"><span class="dot"></span><span id="tStatusTxt">ĐANG NGHỈ</span></div>
+      <div class="clock" id="tClock">00:00:00</div>
+      <div class="live">Tạm tính: <b id="tMoney">0đ</b></div>
+      <div class="since" id="tSince"></div>
+      <div class="btns">
+        <button class="btn primary" id="btnStart">▶ BẮT ĐẦU CHƠI</button>
+        <button class="btn danger" id="btnStop">■ KẾT THÚC</button>
+      </div>
+      <button class="btn ghost wide" id="btnManual">＋ THÊM BUỔI CHƠI THỦ CÔNG</button>
+      <div class="tools" id="activeTools" hidden>
+        <button class="link" id="btnEndAt">Chọn giờ kết thúc khác</button>
+        <button class="link" id="btnCancel">Hủy phiên đang chạy</button>
+      </div>
+    </div>
+    <div class="card pay">
+      <div><div class="lbl">Ngày thanh toán tiếp theo</div><div class="val" id="hPayDate">—</div></div>
+      <div class="chip" id="hPayLeft"></div>
+    </div>
+  </section>
+
+  <!-- CÔNG NỢ -->
+  <section class="page" id="page-debt">
+    <h2>💰 Quản lý công nợ</h2>
+    <div class="card hero">
+      <div class="lbl">Tổng tiền chưa thanh toán</div>
+      <div class="big" id="dDebt">0đ</div>
+      <div class="sub" id="dDebtSub"></div>
+      <button class="btn primary wide" id="btnPay" style="position:relative;z-index:1">THANH TOÁN CÔNG NỢ</button>
+    </div>
+    <div class="grid2">
+      <div class="card stat"><div class="lbl">Tổng tiền đã thanh toán</div><div class="val" id="dPaid">0đ</div><div class="sub" id="dPaidSub"></div></div>
+      <div class="card stat"><div class="lbl">Tổng thời gian chơi</div><div class="val" id="dTotalTime">0g 00p</div><div class="sub" id="dTotalSub"></div></div>
+    </div>
+    <div class="seg" id="debtTabs">
+      <button data-tab="unpaid" class="on">Chưa thanh toán</button>
+      <button data-tab="paid">Đã thanh toán</button>
+      <button data-tab="pays">Lịch sử thanh toán</button>
+    </div>
+    <div id="debtList"></div>
+  </section>
+
+  <!-- LỊCH SỬ -->
+  <section class="page" id="page-history">
+    <h2>🕘 Lịch sử chơi</h2>
+    <div class="filters">
+      <div class="seg" id="histSeg">
+        <button data-filter="all" class="on">Tất cả</button>
+        <button data-filter="unpaid">Chưa thanh toán</button>
+        <button data-filter="paid">Đã thanh toán</button>
+      </div>
+      <div class="mrow"><input type="month" id="hMonth" aria-label="Lọc theo tháng"><button class="btn ghost small" id="hMonthClear">Bỏ lọc tháng</button></div>
+    </div>
+    <div class="sub" id="histSummary" style="margin:0 4px 4px"></div>
+    <div id="histList"></div>
+  </section>
+
+  <!-- THỐNG KÊ -->
+  <section class="page" id="page-stats">
+    <h2>📊 Thống kê</h2>
+    <div class="mrow" style="margin-bottom:12px"><input type="month" id="sMonth" aria-label="Chọn tháng"></div>
+    <div class="grid2">
+      <div class="card stat"><div class="lbl" id="sMoneyLbl">Tiền tháng này</div><div class="val" id="sMoney">0đ</div></div>
+      <div class="card stat"><div class="lbl" id="sHoursLbl">Giờ chơi tháng này</div><div class="val" id="sHours">0g 00p</div><div class="sub" id="sHoursSub"></div></div>
+      <div class="card stat"><div class="lbl">Ngày chơi nhiều nhất</div><div class="val" id="sBusy">—</div><div class="sub" id="sBusySub"></div></div>
+      <div class="card stat"><div class="lbl">Trung bình mỗi ngày</div><div class="val" id="sAvg">—</div><div class="sub" id="sAvgSub"></div></div>
+    </div>
+    <div class="card"><div class="lbl">Tổng tiền đã thanh toán từ trước đến nay</div><div class="big" style="font-size:32px;margin:6px 0 0" id="sPaidAll">0đ</div></div>
+    <div class="card chartwrap">
+      <div class="lbl" style="margin-bottom:8px">Tiền chơi theo ngày</div>
+      <div id="chart"></div>
+      <div class="tip" id="chartTip">Chạm vào cột để xem chi tiết</div>
+    </div>
+  </section>
+
+  <!-- CÀI ĐẶT -->
+  <section class="page" id="page-settings">
+    <h2>⚙️ Cài đặt</h2>
+    <div class="card">
+      <label style="margin-top:0">GIÁ TIỀN MỖI GIỜ (VNĐ)</label>
+      <input type="number" id="setRate" inputmode="numeric" min="1" step="100">
+      <label>NGÀY LÃNH LƯƠNG HẰNG THÁNG (1–31)</label>
+      <input type="number" id="setPayDay" inputmode="numeric" min="1" max="31" step="1">
+      <p class="mut">Giá mới chỉ áp dụng cho các buổi chơi bắt đầu/thêm sau khi lưu. Các buổi cũ giữ nguyên giá đã tính. Nếu tháng không có ngày đó (ví dụ 31), app dùng ngày cuối tháng.</p>
+      <button class="btn primary wide" id="btnSaveSet">LƯU CÀI ĐẶT</button>
+    </div>
+    <div class="card">
+      <div class="lbl">Dữ liệu</div>
+      <button class="btn ghost wide" id="btnExport">⬇ Xuất dữ liệu JSON</button>
+      <button class="btn ghost wide" id="btnCopy">📋 Sao chép dữ liệu JSON</button>
+      <button class="btn ghost wide" id="btnImport">⬆ Khôi phục từ file JSON</button>
+      <button class="btn ghost wide" id="btnPaste">📝 Khôi phục từ văn bản đã dán</button>
+      <input type="file" id="fileIn" accept=".json,application/json" hidden>
+      <div class="sep"></div>
+      <button class="btn danger wide" id="btnWipe">🗑 Xóa toàn bộ dữ liệu</button>
+    </div>
+    <div class="card" id="syncCard">
+      <div class="lbl">Đồng bộ PC ⇄ điện thoại (Supabase)</div>
+      <p class="mut" id="syDev"></p>
+      <label style="margin-top:6px">PROJECT URL</label>
+      <input type="url" id="syUrl" placeholder="https://xxxx.supabase.co" autocomplete="off" autocapitalize="off">
+      <label>ANON / PUBLISHABLE KEY</label>
+      <input type="text" id="syKey" placeholder="eyJ... hoặc sb_publishable_..." autocomplete="off" autocapitalize="off">
+      <label>MÃ ĐỒNG BỘ (BÍ MẬT, GIỮ KÍN)</label>
+      <input type="text" id="syVault" placeholder="ít nhất 16 ký tự" autocomplete="off" autocapitalize="off">
+      <button class="btn ghost wide small" id="syGen">🎲 Tạo mã mới</button>
+      <button class="btn primary wide" id="sySave">LƯU &amp; KẾT NỐI</button>
+      <div class="two">
+        <button class="btn ghost wide small" id="syCopy">📤 Sao chép mã ghép nối</button>
+        <button class="btn ghost wide small" id="syPaste">📥 Dán mã ghép nối</button>
+      </div>
+      <div class="two">
+        <button class="btn ghost wide small" id="syNow">🔄 Đồng bộ ngay</button>
+        <button class="btn ghost wide small" id="syOff">⛔ Ngắt kết nối</button>
+      </div>
+      <button class="link" id="syHelp" style="width:100%">Hướng dẫn cài đặt Supabase &amp; SQL</button>
+      <div class="status-line" id="syStatus"></div>
+    </div>
+    <div class="card" id="deskCard" hidden>
+      <div class="lbl">Máy tính (PC)</div>
+      <label class="chk"><input type="checkbox" id="deskOn"><span>Tự chạy cùng Windows và tự tính giờ khi bật máy</span></label>
+      <p class="mut">App chạy ẩn dưới khay hệ thống. Bật máy là bắt đầu tính, tắt máy hoặc ngủ là kết thúc. Đóng cửa sổ chỉ thu nhỏ xuống khay; muốn thoát hẳn hãy bấm phải vào biểu tượng ở khay → Thoát.</p>
+    </div>
+    <div class="card" id="installCard">
+      <div class="lbl">Cài app</div>
+      <p class="mut" id="installTxt">Mở menu ⋮ của Chrome → “Thêm vào màn hình chính” / “Cài đặt ứng dụng” để dùng như app riêng.</p>
+      <button class="btn ghost wide" id="btnInstall" hidden>CÀI ĐẶT LÊN MÀN HÌNH CHÍNH</button>
+    </div>
+    <p class="mut" style="text-align:center">HUY PLAYTIME · dữ liệu lưu ngay trên thiết bị (IndexedDB), không cần Internet.</p>
+  </section>
+</main>
+
+<nav class="nav"><div class="nav-in" id="nav">
+  <button data-page="home" class="on"><span>🏠</span>Chính</button>
+  <button data-page="debt"><span>💰</span>Công nợ</button>
+  <button data-page="history"><span>🕘</span>Lịch sử</button>
+  <button data-page="stats"><span>📊</span>Thống kê</button>
+  <button data-page="settings"><span>⚙️</span>Cài đặt</button>
+</div></nav>
+
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<div class="fatal" id="fatal" hidden></div>
+
+<script>
+'use strict';
+(function(){
+
+/* ========== Tiện ích ========== */
+const $=(s,r)=>(r||document).querySelector(s);
+const $$=(s,r)=>[...(r||document).querySelectorAll(s)];
+const pad=n=>String(n).padStart(2,'0');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const DOW=['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'];
+const LONG_SEC=8*3600;          // phiên tay chạy quá 8 giờ -> hỏi giờ kết thúc
+const GAP_MS=30*60*1000;        // app không mở quá 30 phút -> cảnh báo
+const STALE_AUTO=5*60*1000;     // PC tự tính giờ im lặng quá 5 phút -> cảnh báo
+const DEFAULTS={rate:5000,payDay:10};
+const DESK=window.hpDesktop||null;
+const uid=()=>{try{if(crypto&&crypto.randomUUID)return crypto.randomUUID();}catch(_){}return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,10)+Math.random().toString(36).slice(2,10);};
+const isRun=a=>!!a&&!a.off;
+
+function fmtMoney(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+'đ';}
+function calcAmount(sec,rate){return Math.round(sec*rate/3600);}            // Tiền = giây / 3600 × giá
+function fmtClock(sec){return pad(Math.floor(sec/3600))+':'+pad(Math.floor(sec%3600/60))+':'+pad(sec%60);}
+function fmtDur(sec){const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return h?`${h}g ${pad(m)}p ${pad(s)}s`:`${m}p ${pad(s)}s`;}
+function fmtHM(sec){return `${Math.floor(sec/3600)}g ${pad(Math.floor(sec%3600/60))}p`;}
+function fmtHrs(sec){return (sec/3600).toFixed(2).replace('.',',')+' giờ';}
+const fmtDate=d=>pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear();
+const fmtTime=ts=>{const d=new Date(ts);return pad(d.getHours())+':'+pad(d.getMinutes());};
+const fmtDT=ts=>{const d=new Date(ts);return pad(d.getDate())+'/'+pad(d.getMonth()+1)+' '+fmtTime(ts);};
+const dayKey=ts=>{const d=new Date(ts);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());};
+const monthKey=ts=>{const d=new Date(ts);return d.getFullYear()+'-'+pad(d.getMonth()+1);};
+const toLocalInput=ts=>{const d=new Date(ts);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes());};
+const sum=(a,k)=>{let t=0;for(const x of a)t+=x[k];return t;};
+function nextPayDate(payDay,now){
+  now=now||new Date();
+  const mk=(y,m)=>{const last=new Date(y,m+1,0).getDate();return new Date(y,m,Math.min(payDay,last));};
+  const t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  let t=mk(now.getFullYear(),now.getMonth());
+  if(t<t0)t=mk(now.getFullYear(),now.getMonth()+1);
+  return t;
+}
+
+let toastT;
+function toast(msg,type){const t=$('#toast');t.textContent=msg;t.className='toast show '+(type||'');clearTimeout(toastT);toastT=setTimeout(()=>{t.className='toast';},2800);}
+function fail(e){console.error(e);toast('Lỗi: '+(e&&e.message?e.message:e),'err');}
+function openModal(html){$('#sheet').innerHTML=html;$('#modal').classList.add('open');}
+function closeModal(){$('#modal').classList.remove('open');$('#sheet').innerHTML='';}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
+
+/* ========== IndexedDB ========== */
+let db,DEV='',DEVNAME='';
+function openDB(){
+  return new Promise((res,rej)=>{
+    if(!window.indexedDB)return rej(new Error('Trình duyệt không hỗ trợ IndexedDB'));
+    const r=indexedDB.open('huy-playtime',1);
+    r.onupgradeneeded=()=>{
+      const d=r.result;
+      if(!d.objectStoreNames.contains('sessions')){const s=d.createObjectStore('sessions',{keyPath:'id',autoIncrement:true});s.createIndex('start','start');}
+      if(!d.objectStoreNames.contains('payments'))d.createObjectStore('payments',{keyPath:'id',autoIncrement:true});
+      if(!d.objectStoreNames.contains('kv'))d.createObjectStore('kv');
+    };
+    r.onsuccess=()=>res(r.result);
+    r.onerror=()=>rej(r.error);
+    r.onblocked=()=>rej(new Error('Cơ sở dữ liệu đang bị khóa bởi tab khác'));
+  });
+}
+const rq=r=>new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});
+function tx(stores,mode,fn){
+  return new Promise((res,rej)=>{
+    const t=db.transaction(stores,mode);let out,err;
+    t.oncomplete=()=>res(out);
+    t.onerror=()=>rej(t.error);
+    t.onabort=()=>rej(err||t.error||new Error('Giao dịch bị hủy'));
+    Promise.resolve().then(()=>fn(t)).then(v=>{out=v;}).catch(e=>{err=e;try{t.abort();}catch(_){}});
+  });
+}
+const kvGet=k=>tx(['kv'],'readonly',t=>rq(t.objectStore('kv').get(k)));
+
+/* ========== Trạng thái ========== */
+const state={sessions:[],payments:[],settings:Object.assign({},DEFAULTS),active:null,gap:null,syncCfg:null,desk:{on:true}};
+let page='home',debtTab='unpaid',histFilter='all',histMonth='',statMonth='',limits={},chartData={},busy=false;
+let bc=null;try{bc=new BroadcastChannel('huy-playtime');}catch(_){}
+const notify=()=>{try{bc&&bc.postMessage('changed');}catch(_){}};
+
+async function ensureDev(){
+  let d=await kvGet('dev');
+  if(!d){
+    const mobile=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
+    d={id:uid(),name:DESK?'PC':(mobile?'Điện thoại':'Trình duyệt')};
+    await tx(['kv'],'readwrite',async t=>{await rq(t.objectStore('kv').put(d,'dev'));});
+  }
+  DEV=d.id;DEVNAME=d.name;
+}
+// Chuyển dữ liệu bản cũ (ID số) sang ID duy nhất để đồng bộ được
+async function migrateIds(){
+  await tx(['sessions','payments','kv'],'readwrite',async t=>{
+    const ss=t.objectStore('sessions'),ps=t.objectStore('payments'),kv=t.objectStore('kv');
+    const A=await rq(ss.getAll()),P=await rq(ps.getAll());
+    const act=await rq(kv.get('active'));
+    if(isRun(act)&&!act.sid){await rq(kv.put(Object.assign({},act,{sid:uid(),dev:DEV,devName:DEVNAME,auto:false,off:false,_dirty:true}),'active'));}
+    if(![...A,...P].some(x=>typeof x.id==='number'))return;
+    const sm=new Map(),pm=new Map();
+    A.forEach(s=>{if(typeof s.id==='number')sm.set(s.id,uid());});
+    P.forEach(p=>{if(typeof p.id==='number')pm.set(p.id,uid());});
+    const ms=id=>sm.has(id)?sm.get(id):id,mp=id=>pm.has(id)?pm.get(id):id;
+    for(const s of A){
+      const n=Object.assign({},s,{id:ms(s.id),paymentId:s.paymentId==null?null:mp(s.paymentId),updatedAt:s.updatedAt||s.paidAt||s.end||Date.now(),_dirty:true});
+      if(typeof s.id==='number')await rq(ss.delete(s.id));
+      await rq(ss.put(n));
+    }
+    for(const p of P){
+      const n=Object.assign({},p,{id:mp(p.id),sessionIds:(p.sessionIds||[]).map(ms),updatedAt:p.updatedAt||p.date||Date.now(),_dirty:true});
+      if(typeof p.id==='number')await rq(ps.delete(p.id));
+      await rq(ps.put(n));
+    }
+  });
+}
+
+async function loadAll(){
+  const r=await tx(['sessions','payments','kv'],'readonly',async t=>{
+    const kv=t.objectStore('kv');
+    return[await rq(t.objectStore('sessions').getAll()),await rq(t.objectStore('payments').getAll()),
+      await rq(kv.get('active')),await rq(kv.get('settings')),await rq(kv.get('sync')),await rq(kv.get('desk'))];
+  });
+  state.sessions=r[0].filter(x=>!x.deleted).sort((a,b)=>b.start-a.start);
+  state.payments=r[1].filter(x=>!x.deleted).sort((a,b)=>b.date-a.date);
+  state.active=isRun(r[2])?r[2]:null;
+  state.settings=Object.assign({},DEFAULTS,r[3]||{});
+  state.syncCfg=r[4]||null;
+  state.desk=r[5]||{on:true};
+  const a=state.active;
+  if(a){
+    const ls=a.lastSeen||a.start,own=!a.dev||a.dev===DEV,sid=a.sid||String(a.start);
+    const stale=own?(Date.now()-ls>GAP_MS):(!!a.auto&&Date.now()-ls>STALE_AUTO);
+    if(stale){if(!state.gap||state.gap.sid!==sid)state.gap={sid,from:ls,hidden:false,foreign:!own,name:a.devName||'Máy kia'};}
+    else if(state.gap&&(state.gap.foreign||state.gap.sid!==sid))state.gap=null;
+  }else state.gap=null;
+}
+
+/* ========== Nghiệp vụ ========== */
+const tomb=(sid,start,now)=>({id:uid(),sid,deleted:true,start,end:start,seconds:0,rate:0,amount:0,paid:false,paymentId:null,manual:false,updatedAt:now,_dirty:true});
+async function startSession(opts){
+  opts=opts||{};const now=Date.now();
+  return tx(['kv'],'readwrite',async t=>{
+    const kv=t.objectStore('kv');
+    if(isRun(await rq(kv.get('active'))))return{already:true};
+    await rq(kv.put({sid:uid(),start:now,lastSeen:now,rate:state.settings.rate,dev:DEV,devName:DEVNAME,auto:!!opts.auto,off:false,_dirty:true},'active'));
+    return{ok:true};
+  });
+}
+async function endSession(endTs){
+  return tx(['kv','sessions'],'readwrite',async t=>{
+    const kv=t.objectStore('kv'),a=await rq(kv.get('active'));
+    if(!isRun(a))return{none:true};
+    const now=Date.now();let end=endTs||now;
+    if(end<a.start)end=a.start;
+    const seconds=Math.round((end-a.start)/1000),sid=a.sid||String(a.start),ss=t.objectStore('sessions');
+    await rq(kv.put({sid,off:true,updatedAt:now,_dirty:true},'active'));
+    if(seconds<1){await rq(ss.put(tomb(sid,a.start,now)));return{tooShort:true};}
+    const rate=a.rate||state.settings.rate,amount=calcAmount(seconds,rate);
+    const id=uid();
+    await rq(ss.put({id,sid,start:a.start,end,seconds,rate,amount,paid:false,paymentId:null,manual:false,auto:!!a.auto,dev:a.dev||DEV,updatedAt:now,_dirty:true}));
+    return{id,seconds,amount};
+  });
+}
+async function cancelActive(){
+  return tx(['kv','sessions'],'readwrite',async t=>{
+    const kv=t.objectStore('kv'),a=await rq(kv.get('active'));
+    if(!isRun(a))return;
+    const now=Date.now(),sid=a.sid||String(a.start);
+    await rq(kv.put({sid,off:true,updatedAt:now,_dirty:true},'active'));
+    await rq(t.objectStore('sessions').put(tomb(sid,a.start,now)));
+  });
+}
+async function addManual(start,end){
+  return tx(['sessions','kv'],'readwrite',async t=>{
+    const ss=t.objectStore('sessions');
+    const all=(await rq(ss.getAll())).filter(x=>!x.deleted),a=await rq(t.objectStore('kv').get('active'));
+    if(all.some(x=>start<x.end&&end>x.start))return{err:'Khoảng thời gian này trùng với một buổi chơi đã có.'};
+    if(isRun(a)&&end>a.start)return{err:'Khoảng thời gian này trùng với phiên đang chạy.'};
+    const rate=state.settings.rate,seconds=Math.round((end-start)/1000),amount=calcAmount(seconds,rate),id=uid();
+    await rq(ss.put({id,start,end,seconds,rate,amount,paid:false,paymentId:null,manual:true,updatedAt:Date.now(),_dirty:true}));
+    return{id,seconds,amount};
+  });
+}
+async function deleteSession(id){
+  return tx(['sessions'],'readwrite',async t=>{
+    const ss=t.objectStore('sessions'),s=await rq(ss.get(id));
+    if(!s||s.deleted)return{err:'Không tìm thấy buổi chơi.'};
+    if(s.paid)return{err:'Buổi chơi đã thanh toán, không thể xóa.'};
+    await rq(ss.put(Object.assign({},s,{deleted:true,updatedAt:Date.now(),_dirty:true})));return{ok:true};
+  });
+}
+async function confirmPayment(){
+  return tx(['sessions','payments'],'readwrite',async t=>{
+    const ss=t.objectStore('sessions'),all=await rq(ss.getAll()),un=all.filter(x=>!x.paid&&!x.deleted);
+    if(!un.length)return null;
+    const now=Date.now(),amount=sum(un,'amount'),seconds=sum(un,'seconds'),pid=uid();
+    await rq(t.objectStore('payments').put({id:pid,date:now,amount,seconds,count:un.length,sessionIds:un.map(x=>x.id),updatedAt:now,_dirty:true}));
+    for(const x of un){x.paid=true;x.paymentId=pid;x.paidAt=now;x.updatedAt=now;x._dirty=true;await rq(ss.put(x));}
+    return{pid,amount,count:un.length};
+  });
+}
+async function saveSettings(s){return tx(['kv'],'readwrite',async t=>{await rq(t.objectStore('kv').put({rate:s.rate,payDay:s.payDay,updatedAt:Date.now(),_dirty:true},'settings'));});}
+async function wipeAll(){
+  return tx(['sessions','payments','kv'],'readwrite',async t=>{
+    const ss=t.objectStore('sessions'),ps=t.objectStore('payments'),kv=t.objectStore('kv'),now=Date.now();
+    for(const s of await rq(ss.getAll())){
+      if(s.deleted&&s.wipe)continue;
+      await rq(ss.put({id:s.id,sid:s.sid,deleted:true,wipe:true,start:s.start,end:s.end,seconds:0,rate:0,amount:0,paid:false,paymentId:null,manual:false,updatedAt:now,_dirty:true}));
+    }
+    for(const p of await rq(ps.getAll())){
+      if(p.deleted&&p.wipe)continue;
+      await rq(ps.put({id:p.id,deleted:true,wipe:true,date:p.date,amount:0,seconds:0,count:0,sessionIds:[],updatedAt:now,_dirty:true}));
+    }
+    const a=await rq(kv.get('active'));
+    if(isRun(a)){const sid=a.sid||String(a.start);await rq(kv.put({sid,off:true,updatedAt:now,_dirty:true},'active'));await rq(ss.put(tomb(sid,a.start,now)));}
+  });
+}
+function heartbeat(){
+  if(!db||!state.active)return;
+  if(state.active.dev&&state.active.dev!==DEV)return;
+  tx(['kv'],'readwrite',async t=>{
+    const kv=t.objectStore('kv'),a=await rq(kv.get('active'));
+    if(isRun(a)&&(!a.dev||a.dev===DEV)){
+      const now=Date.now();a.lastSeen=now;
+      if(a.auto&&cfgOn()&&now-(a.pushedAt||0)>=60000){a.pushedAt=now;a._dirty=true;}
+      await rq(kv.put(a,'active'));return !!a._dirty;
+    }
+    return false;
+  }).then(d=>{if(d)schedulePush();}).catch(()=>{});
+}
+
+/* ========== Xuất / nhập ========== */
+function exportObj(){return{app:'HUY PLAYTIME',version:2,exportedAt:new Date().toISOString(),settings:{rate:state.settings.rate,payDay:state.settings.payDay},
+  sessions:state.sessions.slice().sort((a,b)=>a.start-b.start).map(s=>{const o=Object.assign({},s);delete o._dirty;return o;}),
+  payments:state.payments.slice().sort((a,b)=>a.date-b.date).map(p=>{const o=Object.assign({},p);delete o._dirty;return o;})};}
+async function importData(text){
+  let d;try{d=JSON.parse(text);}catch(e){throw new Error('Nội dung không phải JSON hợp lệ.');}
+  if(!d||d.app!=='HUY PLAYTIME'||!Array.isArray(d.sessions)||!Array.isArray(d.payments))throw new Error('Dữ liệu không đúng định dạng HUY PLAYTIME.');
+  const num=v=>typeof v==='number'&&isFinite(v);
+  const sMap=new Map(),pMap=new Map();
+  const mapId=(map,old)=>{if(old==null)return null;if(typeof old==='string')return old;if(!map.has(old))map.set(old,uid());return map.get(old);};
+  const now=Date.now();
+  const ss=d.sessions.map(s=>{
+    if(!s||!num(s.start)||!num(s.end)||s.end<s.start)throw new Error('Có buổi chơi bị lỗi dữ liệu.');
+    const seconds=num(s.seconds)?Math.round(s.seconds):Math.round((s.end-s.start)/1000),rate=num(s.rate)?s.rate:DEFAULTS.rate;
+    const o={id:s.id==null?uid():mapId(sMap,s.id),start:s.start,end:s.end,seconds,rate,amount:num(s.amount)?Math.round(s.amount):calcAmount(seconds,rate),paid:!!s.paid,paymentId:s.paymentId==null?null:mapId(pMap,s.paymentId),manual:!!s.manual,paidAt:s.paidAt||null,updatedAt:now,_dirty:true};
+    if(s.sid)o.sid=s.sid;if(s.auto)o.auto=true;return o;
+  });
+  const ps=d.payments.map(p=>{
+    if(!p||!num(p.date)||!num(p.amount))throw new Error('Có lần thanh toán bị lỗi dữ liệu.');
+    return{id:p.id==null?uid():mapId(pMap,p.id),date:p.date,amount:Math.round(p.amount),seconds:num(p.seconds)?p.seconds:0,count:num(p.count)?p.count:0,sessionIds:(Array.isArray(p.sessionIds)?p.sessionIds:[]).map(x=>mapId(sMap,x)),updatedAt:now,_dirty:true};
+  });
+  const settings=d.settings&&num(d.settings.rate)&&d.settings.rate>0&&num(d.settings.payDay)?{rate:d.settings.rate,payDay:Math.min(31,Math.max(1,Math.round(d.settings.payDay))),updatedAt:now,_dirty:true}:null;
+  const sIds=new Set(ss.map(x=>x.id)),pIds=new Set(ps.map(x=>x.id));
+  await tx(['sessions','payments','kv'],'readwrite',async t=>{
+    const a=t.objectStore('sessions'),b=t.objectStore('payments');
+    for(const s of await rq(a.getAll()))if(!s.deleted&&!sIds.has(s.id))await rq(a.put({id:s.id,sid:s.sid,deleted:true,wipe:true,start:s.start,end:s.end,seconds:0,rate:0,amount:0,paid:false,paymentId:null,manual:false,updatedAt:now,_dirty:true}));
+    for(const p of await rq(b.getAll()))if(!p.deleted&&!pIds.has(p.id))await rq(b.put({id:p.id,deleted:true,wipe:true,date:p.date,amount:0,seconds:0,count:0,sessionIds:[],updatedAt:now,_dirty:true}));
+    for(const s of ss)await rq(a.put(s));
+    for(const p of ps)await rq(b.put(p));
+    if(settings)await rq(t.objectStore('kv').put(settings,'settings'));
+  });
+  return{sessions:ss.length,payments:ps.length};
+}
+function download(name,text){
+  const blob=new Blob([text],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+}
+async function copyText(text){
+  try{await navigator.clipboard.writeText(text);return true;}catch(_){}
+  try{const ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();return ok;}catch(_){return false;}
+}
+
+/* ========== Đồng bộ đám mây (Supabase, chỉ dùng fetch) ========== */
+const SQL_TEXT=`create sequence if not exists hp_seq;
+
+create table if not exists hp_records (
+  vault text not null,
+  kind text not null,
+  id text not null,
+  data jsonb not null,
+  updated_at bigint not null,
+  seq bigint not null default nextval('hp_seq'),
+  primary key (vault, kind, id)
+);
+create index if not exists hp_records_vault_seq on hp_records (vault, seq);
+alter table hp_records enable row level security;
+
+create or replace function hp_push(p_vault text, p_rows jsonb)
+returns bigint language plpgsql security definer set search_path = public as $$
+declare r jsonb; mx bigint;
+begin
+  if p_vault is null or length(p_vault) < 16 then raise exception 'ma dong bo qua ngan'; end if;
+  for r in select * from jsonb_array_elements(p_rows) loop
+    insert into hp_records (vault, kind, id, data, updated_at)
+    values (p_vault, r->>'kind', r->>'id', r->'data', (r->>'updated_at')::bigint)
+    on conflict (vault, kind, id) do update
+      set data = excluded.data, updated_at = excluded.updated_at, seq = nextval('hp_seq')
+      where hp_records.updated_at <= excluded.updated_at;
+  end loop;
+  select coalesce(max(seq), 0) into mx from hp_records where vault = p_vault;
+  return mx;
+end $$;
+
+create or replace function hp_pull(p_vault text, p_since bigint)
+returns jsonb language plpgsql security definer set search_path = public as $$
+begin
+  if p_vault is null or length(p_vault) < 16 then raise exception 'ma dong bo qua ngan'; end if;
+  return coalesce((
+    select jsonb_agg(jsonb_build_object('kind', kind, 'id', id, 'data', data, 'updated_at', updated_at, 'seq', seq) order by seq)
+    from (select * from hp_records where vault = p_vault and seq > p_since order by seq limit 500) t
+  ), '[]'::jsonb);
+end $$;
+
+revoke all on function hp_push(text, jsonb) from public;
+revoke all on function hp_pull(text, bigint) from public;
+grant execute on function hp_push(text, jsonb) to anon, authenticated;
+grant execute on function hp_pull(text, bigint) to anon, authenticated;`;
+
+const SYNC={p:null,again:false,last:0,err:'',pushT:null};
+const cfgOn=()=>!!(state.syncCfg&&state.syncCfg.url&&state.syncCfg.key&&state.syncCfg.vault);
+async function rpc(name,body){
+  const c=state.syncCfg;
+  const h={'Content-Type':'application/json',apikey:c.key};
+  if(c.key.indexOf('eyJ')===0)h.Authorization='Bearer '+c.key;
+  const ctrl=new AbortController(),to=setTimeout(()=>ctrl.abort(),15000);
+  try{
+    const r=await fetch(c.url.replace(/\/+$/,'')+'/rest/v1/rpc/'+name,{method:'POST',headers:h,body:JSON.stringify(body),signal:ctrl.signal});
+    if(!r.ok){let m='';try{m=(await r.json()).message||'';}catch(_){}const e=new Error('Máy chủ trả lỗi '+r.status+(m?': '+m:''));e.status=r.status;e.msg=m;throw e;}
+    return await r.json();
+  }finally{clearTimeout(to);}
+}
+function friendlyErr(e){
+  if(!navigator.onLine)return 'Không có mạng';
+  if(e&&e.status===404)return 'Chưa chạy SQL cài đặt trên Supabase (bấm “Hướng dẫn cài đặt”)';
+  if(e&&(e.status===401||e.status===403))return 'Khóa (key) không đúng hoặc không có quyền';
+  if(e&&e.name==='AbortError')return 'Máy chủ phản hồi quá chậm';
+  if(e&&/Failed to fetch|NetworkError|Load failed/i.test(e.message||''))return 'Không kết nối được tới máy chủ (kiểm tra URL và mạng)';
+  return e&&e.message?e.message:String(e);
+}
+function schedulePush(){if(!cfgOn())return;clearTimeout(SYNC.pushT);SYNC.pushT=setTimeout(()=>{syncNow().catch(()=>{});},600);}
+
+const activeData=a=>a.off?{sid:a.sid,off:true}:{sid:a.sid,start:a.start,rate:a.rate,lastSeen:a.lastSeen||a.start,dev:a.dev,devName:a.devName,auto:!!a.auto,off:false};
+async function collectDirty(){
+  return tx(['sessions','payments','kv'],'readonly',async t=>{
+    const rows=[],kv=t.objectStore('kv');
+    for(const s of await rq(t.objectStore('sessions').getAll()))if(s._dirty){const d=Object.assign({},s);delete d._dirty;delete d.id;rows.push({kind:'session',id:s.id,data:d,updated_at:s.updatedAt||0});}
+    for(const p of await rq(t.objectStore('payments').getAll()))if(p._dirty){const d=Object.assign({},p);delete d._dirty;delete d.id;rows.push({kind:'payment',id:p.id,data:d,updated_at:p.updatedAt||0});}
+    const st=await rq(kv.get('settings'));
+    if(st&&st._dirty)rows.push({kind:'settings',id:'main',data:{rate:st.rate,payDay:st.payDay},updated_at:st.updatedAt||0});
+    const a=await rq(kv.get('active'));
+    if(a&&a._dirty&&a.sid)rows.push({kind:'active',id:'active',data:activeData(a),updated_at:Date.now()});
+    return rows;
+  });
+}
+async function clearDirty(rows){
+  return tx(['sessions','payments','kv'],'readwrite',async t=>{
+    const kv=t.objectStore('kv');
+    for(const r of rows){
+      if(r.kind==='session'||r.kind==='payment'){
+        const store=t.objectStore(r.kind==='session'?'sessions':'payments'),x=await rq(store.get(r.id));
+        if(x&&x._dirty&&(x.updatedAt||0)===r.updated_at){delete x._dirty;await rq(store.put(x));}
+      }else if(r.kind==='settings'){
+        const x=await rq(kv.get('settings'));
+        if(x&&x._dirty&&(x.updatedAt||0)===r.updated_at){delete x._dirty;await rq(kv.put(x,'settings'));}
+      }else if(r.kind==='active'){
+        const x=await rq(kv.get('active'));
+        if(x&&x._dirty&&x.sid===r.data.sid&&!!x.off===!!r.data.off){delete x._dirty;await rq(kv.put(x,'active'));}
+      }
+    }
+  });
+}
+function mergeSession(L,R){
+  const clean=o=>{const c=Object.assign({},o);delete c._dirty;return c;};
+  if(!L)return clean(R);
+  const lu=L.updatedAt||0,ru=R.updatedAt||0;
+  const win=ru>lu?R:L;
+  let res=win;
+  if(!L.wipe&&!R.wipe&&(L.paid||R.paid)&&!win.paid){   // đã thanh toán thì không bao giờ bị hoàn lại
+    const pd=L.paid?L:R;
+    res=Object.assign({},pd,{updatedAt:Math.max(lu,ru)+1,_dirty:true});
+  }
+  if(res===L)return null;
+  if(res===R)return clean(R);
+  return res;
+}
+async function applyRows(rows){
+  const maxSeq=Math.max(...rows.map(r=>r.seq||0));
+  return tx(['sessions','payments','kv'],'readwrite',async t=>{
+    const ss=t.objectStore('sessions'),ps=t.objectStore('payments'),kv=t.objectStore('kv');
+    let changed=false,rActive=null;
+    for(const row of rows){
+      if(row.kind==='session'){
+        const d=Object.assign({},row.data,{id:row.id,updatedAt:row.updated_at});
+        const m=mergeSession(await rq(ss.get(row.id)),d);
+        if(m){await rq(ss.put(m));changed=true;}
+      }else if(row.kind==='payment'){
+        const L=await rq(ps.get(row.id));
+        if(!L||row.updated_at>(L.updatedAt||0)){await rq(ps.put(Object.assign({},row.data,{id:row.id,updatedAt:row.updated_at})));changed=true;}
+      }else if(row.kind==='settings'){
+        const L=await rq(kv.get('settings'));
+        if(!L||row.updated_at>(L.updatedAt||0)){await rq(kv.put({rate:row.data.rate,payDay:row.data.payDay,updatedAt:row.updated_at},'settings'));changed=true;}
+      }else if(row.kind==='active'){
+        rActive=row.data;
+      }
+    }
+    const sids=new Set((await rq(ss.getAll())).filter(x=>x.sid).map(x=>x.sid));
+    if(rActive){
+      const L=await rq(kv.get('active'));
+      if(rActive.off){
+        if(isRun(L)&&L.sid===rActive.sid){await rq(kv.put({sid:L.sid,off:true,updatedAt:Date.now()},'active'));changed=true;}
+      }else if(!sids.has(rActive.sid)){
+        const R=Object.assign({},rActive,{off:false});
+        if(!isRun(L)){await rq(kv.put(R,'active'));changed=true;}
+        else if(L.sid===R.sid){if((R.lastSeen||0)>(L.lastSeen||0)){L.lastSeen=R.lastSeen;await rq(kv.put(L,'active'));changed=true;}}
+        else if(R.start<L.start){await rq(kv.put(R,'active'));changed=true;}   // hai phiên cùng lúc: giữ phiên bắt đầu sớm hơn
+        else{L._dirty=true;await rq(kv.put(L,'active'));}
+      }
+    }
+    const L2=await rq(kv.get('active'));
+    if(isRun(L2)&&sids.has(L2.sid||'')){await rq(kv.put({sid:L2.sid,off:true,updatedAt:Date.now()},'active'));changed=true;}
+    await rq(kv.put({since:maxSeq},'syncState'));
+    return changed;
+  });
+}
+async function pullAll(){
+  let any=false;
+  for(let i=0;i<60;i++){
+    const st=await kvGet('syncState'),since=(st&&st.since)||0;
+    const rows=await rpc('hp_pull',{p_vault:state.syncCfg.vault,p_since:since});
+    if(!Array.isArray(rows)||!rows.length)break;
+    if(await applyRows(rows))any=true;
+    if(rows.length<500)break;
+  }
+  return any;
+}
+async function doSync(){
+  if(!cfgOn()||!db)return;
+  let changed=false;setSyncStatus('sync');
+  try{
+    changed=await pullAll();
+    const rows=await collectDirty();
+    if(rows.length){
+      await rpc('hp_push',{p_vault:state.syncCfg.vault,p_rows:rows});
+      await clearDirty(rows);
+      if(await pullAll())changed=true;
+    }
+    SYNC.last=Date.now();SYNC.err='';
+  }catch(e){SYNC.err=friendlyErr(e);}
+  setSyncStatus();
+  if(changed){await loadAll();render();notify();}
+}
+function syncNow(){
+  if(SYNC.p){SYNC.again=true;return SYNC.p;}
+  SYNC.p=doSync().finally(()=>{SYNC.p=null;if(SYNC.again){SYNC.again=false;schedulePush();}});
+  return SYNC.p;
+}
+async function flush(){if(SYNC.p)await SYNC.p.catch(()=>{});await syncNow();}
+async function markAllDirty(){
+  await tx(['sessions','payments','kv'],'readwrite',async t=>{
+    const ss=t.objectStore('sessions'),ps=t.objectStore('payments'),kv=t.objectStore('kv');
+    for(const s of await rq(ss.getAll())){s._dirty=true;if(!s.updatedAt)s.updatedAt=s.end||Date.now();await rq(ss.put(s));}
+    for(const p of await rq(ps.getAll())){p._dirty=true;if(!p.updatedAt)p.updatedAt=p.date||Date.now();await rq(ps.put(p));}
+    const st=await rq(kv.get('settings'));if(st&&st.updatedAt){st._dirty=true;await rq(kv.put(st,'settings'));}
+    const a=await rq(kv.get('active'));if(isRun(a)){a._dirty=true;await rq(kv.put(a,'active'));}
+  });
+}
+function setSyncStatus(mode){
+  const dot=$('#syncDot'),txt=$('#syStatus');
+  if(!cfgOn()){dot.hidden=true;if(txt)txt.textContent='Chưa kết nối. Dữ liệu chỉ lưu trên thiết bị này.';return;}
+  dot.hidden=false;
+  if(mode==='sync'){dot.className='sdot sync';dot.title='Đang đồng bộ…';if(txt)txt.textContent='Đang đồng bộ…';}
+  else if(SYNC.err){dot.className='sdot err';dot.title=SYNC.err;if(txt)txt.textContent='⚠ '+SYNC.err+' (dữ liệu vẫn an toàn trên máy, sẽ tự thử lại)';}
+  else{dot.className='sdot ok';dot.title='Đã đồng bộ';if(txt)txt.textContent=SYNC.last?'✅ Đã đồng bộ lúc '+pad(new Date(SYNC.last).getHours())+':'+pad(new Date(SYNC.last).getMinutes())+':'+pad(new Date(SYNC.last).getSeconds()):'Đã kết nối';}
+}
+
+/* ========== Máy tính (Electron): tự tính giờ khi bật máy ========== */
+const ownRunning=()=>{const a=state.active;return isRun(a)&&(!a.dev||a.dev===DEV);};
+async function desktopRecover(){
+  if(!DESK||!state.desk.on)return;
+  let a=state.active;
+  if(isRun(a)&&(!a.dev||a.dev===DEV)){
+    const ls=a.lastSeen||a.start;
+    if(Date.now()-ls<=90000)return;               // app chỉ tải lại, phiên vẫn liền mạch
+    await endSession(ls);                          // lần trước tắt máy đột ngột: kết thúc đúng lúc tín hiệu cuối
+    await loadAll();
+  }
+  if(isRun(state.active))return;                   // đang có phiên (ví dụ do điện thoại bắt đầu)
+  await startSession({auto:true});
+  await loadAll();
+}
+async function desktopSetup(){
+  let d=await kvGet('desk');
+  if(!d){d={on:true};await tx(['kv'],'readwrite',async t=>{await rq(t.objectStore('kv').put(d,'desk'));});}
+  state.desk=d;
+  try{await DESK.setAutoLaunch(d.on);}catch(_){}
+  DESK.onPower(async k=>{
+    try{
+      await loadAll();
+      if(k==='suspend'){if(state.desk.on&&ownRunning()){await endSession();await loadAll();render();schedulePush();}}
+      else if(k==='resume'){await desktopRecover();render();notify();syncNow();}
+    }catch(e){console.error(e);}
+  });
+  DESK.onClosing(async()=>{
+    try{
+      await loadAll();
+      if(state.desk.on&&ownRunning())await endSession();
+      if(cfgOn())await Promise.race([flush(),sleep(3000)]);
+    }catch(e){console.error(e);}
+    DESK.closed();
+  });
+  await desktopRecover();
+}
+
+/* ========== Hiển thị ========== */
+function sessionRow(s,del){
+  const same=dayKey(s.start)===dayKey(s.end);
+  const t=fmtTime(s.start)+' → '+fmtTime(s.end)+(same?'':' ('+pad(new Date(s.end).getDate())+'/'+pad(new Date(s.end).getMonth()+1)+')');
+  return `<div class="row"><div><div class="r-time">${t}</div><div class="r-sub">${fmtDur(s.seconds)} · ${fmtMoney(s.rate)}/giờ${s.manual?' · thủ công':''}${s.auto?' · PC tự động':''}</div></div>
+  <div class="r-side"><div class="r-money">${fmtMoney(s.amount)}</div><span class="badge ${s.paid?'paid':'unpaid'}">${s.paid?'Đã thanh toán':'Chưa thanh toán'}</span>${!s.paid&&del?`<button class="del" data-del="${s.id}">Xóa</button>`:''}</div></div>`;
+}
+function listHTML(list,key){
+  if(!list.length)return '<div class="empty">Chưa có buổi chơi nào</div>';
+  const lim=limits[key]||50,tot={};
+  for(const s of list){const k=dayKey(s.start);const o=tot[k]||(tot[k]={sec:0,amt:0});o.sec+=s.seconds;o.amt+=s.amount;}
+  let html='',cur='';
+  for(const s of list.slice(0,lim)){
+    const k=dayKey(s.start);
+    if(k!==cur){cur=k;const d=new Date(s.start);html+=`<div class="gh"><span>${DOW[d.getDay()]}, ${fmtDate(d)}</span><span>${fmtHM(tot[k].sec)} · ${fmtMoney(tot[k].amt)}</span></div>`;}
+    html+=sessionRow(s,true);
+  }
+  if(list.length>lim)html+=`<button class="btn ghost wide" data-more="${key}">Xem thêm (${list.length-lim})</button>`;
+  return html;
+}
+function paymentsHTML(){
+  if(!state.payments.length)return '<div class="empty">Chưa có lần thanh toán nào</div>';
+  const lim=limits.pays||50;
+  let h=state.payments.slice(0,lim).map(p=>{const d=new Date(p.date);return `<div class="row"><div><div class="r-time">${fmtDate(d)} · ${fmtTime(p.date)}</div><div class="r-sub">${p.count} buổi · ${fmtHM(p.seconds)}</div></div><div class="r-side"><div class="r-money">${fmtMoney(p.amount)}</div><span class="badge paid">Đã trả</span></div></div>`;}).join('');
+  if(state.payments.length>lim)h+=`<button class="btn ghost wide" data-more="pays">Xem thêm (${state.payments.length-lim})</button>`;
+  return h;
+}
+
+let lastClock='';
+function tick(){
+  const a=state.active;
+  if(!a)return;
+  const sec=Math.max(0,Math.floor((Date.now()-a.start)/1000)),c=fmtClock(sec);
+  if(c===lastClock)return;
+  lastClock=c;
+  const amt=calcAmount(sec,a.rate);
+  $('#tClock').textContent=c;
+  $('#tMoney').textContent=fmtMoney(amt);
+  $('#hDebtLive').textContent='+ '+fmtMoney(amt)+' đang tạm tính (phiên đang chơi)';
+  $('#topPill').textContent='▶ '+c;
+  document.title='▶ '+c+' · HUY PLAYTIME';
+}
+function timerUI(){
+  const a=state.active,on=!!a;
+  lastClock='';
+  $('#timerCard').classList.toggle('on',on);
+  $('#btnStart').disabled=on;$('#btnStop').disabled=!on;
+  $('#activeTools').hidden=!on;
+  $('#tStatusTxt').textContent=on?'ĐANG CHƠI':'ĐANG NGHỈ';
+  $('#topPill').classList.toggle('on',on);
+  const bn=$('#gapBanner');
+  if(on){
+    $('#tSince').textContent='Bắt đầu lúc '+fmtTime(a.start)+' ngày '+fmtDate(new Date(a.start))+' · '+fmtMoney(a.rate)+'/giờ'+(a.devName?' · '+a.devName+(a.auto?' (tự động)':''):'');
+    const el=(Date.now()-a.start)/1000,g=state.gap,longRun=el>LONG_SEC&&!a.auto;
+    if((g&&!g.hidden)||longRun){
+      let m='';
+      if(g&&!g.hidden)m+=g.foreign?`${g.name} không báo tín hiệu từ ${fmtDT(g.from)} — có thể đã tắt máy. `:`App không được mở từ ${fmtDT(g.from)} đến nay. Phiên vẫn được tính liên tục. `;
+      if(longRun)m+=`Phiên đã chạy hơn ${Math.floor(el/3600)} giờ — có thể bạn quên bấm KẾT THÚC. `;
+      m+='Nếu đã chơi xong từ trước, hãy chọn giờ kết thúc đúng.';
+      bn.innerHTML=m+`<br><button class="btn ghost small" id="bnEnd">Chọn giờ kết thúc</button> <button class="link" id="bnHide">Ẩn</button>`;
+      bn.hidden=false;
+      $('#bnEnd').onclick=endPicker;
+      $('#bnHide').onclick=()=>{if(state.gap)state.gap.hidden=true;bn.hidden=true;};
+    }else bn.hidden=true;
+    tick();
+  }else{
+    $('#tSince').textContent='Nhấn BẮT ĐẦU CHƠI để tính giờ';
+    $('#tClock').textContent='00:00:00';$('#tMoney').textContent='0đ';
+    $('#hDebtLive').textContent='';$('#topPill').textContent='Đang nghỉ';
+    document.title='HUY PLAYTIME';bn.hidden=true;
+  }
+}
+function renderHome(){
+  const un=state.sessions.filter(s=>!s.paid);
+  $('#hDebt').textContent=fmtMoney(sum(un,'amount'));
+  $('#hDebtSub').textContent=un.length?`${un.length} buổi chưa thanh toán`:'Không có khoản nợ nào 🎉';
+  const sec=sum(un,'seconds');
+  $('#hHours').textContent=fmtHM(sec);$('#hHoursSub').textContent=fmtHrs(sec);
+  $('#hCount').textContent=state.sessions.length;
+  $('#hCountSub').textContent=`${un.length} chưa thanh toán`;
+  const now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),pd=nextPayDate(state.settings.payDay,now);
+  const left=Math.round((pd-t0)/86400000);
+  $('#hPayDate').textContent=DOW[pd.getDay()]+', '+fmtDate(pd);
+  const ch=$('#hPayLeft');
+  ch.textContent=left===0?'Hôm nay! 💸':`còn ${left} ngày`;
+  ch.classList.toggle('hot',left===0);
+  timerUI();
+}
+function renderDebt(){
+  const un=state.sessions.filter(s=>!s.paid),pd=state.sessions.filter(s=>s.paid);
+  $('#dDebt').textContent=fmtMoney(sum(un,'amount'));
+  $('#dDebtSub').textContent=un.length?`${un.length} buổi · ${fmtHM(sum(un,'seconds'))}`:'Không có công nợ';
+  $('#btnPay').disabled=!un.length;
+  $('#dPaid').textContent=fmtMoney(sum(state.payments,'amount'));
+  $('#dPaidSub').textContent=`${state.payments.length} lần thanh toán`;
+  $('#dTotalTime').textContent=fmtHM(sum(state.sessions,'seconds'));
+  $('#dTotalSub').textContent=`${state.sessions.length} buổi · ${fmtHrs(sum(state.sessions,'seconds'))}`;
+  $$('#debtTabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===debtTab));
+  $('#debtList').innerHTML=debtTab==='unpaid'?listHTML(un,'du'):debtTab==='paid'?listHTML(pd,'dp'):paymentsHTML();
+}
+function renderHistory(){
+  $$('#histSeg button').forEach(b=>b.classList.toggle('on',b.dataset.filter===histFilter));
+  $('#hMonth').value=histMonth;
+  let l=state.sessions;
+  if(histFilter==='unpaid')l=l.filter(s=>!s.paid);else if(histFilter==='paid')l=l.filter(s=>s.paid);
+  if(histMonth)l=l.filter(s=>monthKey(s.start)===histMonth);
+  $('#histSummary').textContent=`${l.length} buổi · ${fmtHM(sum(l,'seconds'))} · ${fmtMoney(sum(l,'amount'))}`;
+  $('#histList').innerHTML=listHTML(l,'h'+histFilter+histMonth);
+}
+function renderStats(){
+  const cur=monthKey(Date.now()),mk=statMonth||cur;
+  $('#sMonth').value=mk;
+  const parts=mk.split('-'),y=+parts[0],m=+parts[1],N=new Date(y,m,0).getDate();
+  const lbl=mk===cur?'tháng này':'tháng '+pad(m)+'/'+y;
+  const list=state.sessions.filter(s=>monthKey(s.start)===mk);
+  const money=new Array(N+1).fill(0),secs=new Array(N+1).fill(0);
+  for(const s of list){const d=new Date(s.start).getDate();money[d]+=s.amount;secs[d]+=s.seconds;}
+  const totSec=sum(list,'seconds'),playDays=secs.filter(x=>x>0).length;
+  $('#sMoneyLbl').textContent='Tiền '+lbl;$('#sHoursLbl').textContent='Giờ chơi '+lbl;
+  $('#sMoney').textContent=fmtMoney(sum(list,'amount'));
+  $('#sHours').textContent=fmtHM(totSec);$('#sHoursSub').textContent=`${list.length} buổi · ${fmtHrs(totSec)}`;
+  let bd=0,best=0;for(let d=1;d<=N;d++)if(secs[d]>best){best=secs[d];bd=d;}
+  if(bd){$('#sBusy').textContent=pad(bd)+'/'+pad(m);$('#sBusySub').textContent=fmtHM(secs[bd])+' · '+fmtMoney(money[bd]);}
+  else{$('#sBusy').textContent='—';$('#sBusySub').textContent='Chưa có dữ liệu';}
+  if(playDays){$('#sAvg').textContent=fmtHM(Math.round(totSec/playDays));$('#sAvgSub').textContent=`trên ${playDays} ngày có chơi`;}
+  else{$('#sAvg').textContent='—';$('#sAvgSub').textContent='Chưa có dữ liệu';}
+  $('#sPaidAll').textContent=fmtMoney(sum(state.payments,'amount'));
+  chartData={N,m,y,money,secs};
+  const W=400,H=200,L=36,R=6,T=12,B=22,cw=W-L-R,ch=H-T-B,bw=cw/N,max=Math.max(1,...money.slice(1));
+  const todayD=mk===cur?new Date().getDate():-1;
+  const short=n=>n>=1000?(Math.round(n/100)/10).toString().replace('.',',')+'k':String(Math.round(n));
+  let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Biểu đồ tiền theo ngày"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dffb2"/><stop offset="1" stop-color="#2a9d78"/></linearGradient></defs>`;
+  for(let i=0;i<=2;i++){const v=max*i/2,yy=T+ch-ch*i/2;svg+=`<line class="grid" x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}"/><text class="axis" x="${L-4}" y="${yy+3}" text-anchor="end">${short(v)}</text>`;}
+  for(let d=1;d<=N;d++){
+    const x=L+(d-1)*bw,h=money[d]/max*ch;
+    if(money[d]>0)svg+=`<rect class="bar${d===todayD?' today':''}" x="${x+bw*.16}" y="${T+ch-h}" width="${bw*.68}" height="${h}" rx="2"/>`;
+    svg+=`<rect data-day="${d}" x="${x}" y="${T}" width="${bw}" height="${ch}" fill="transparent"/>`;
+    if(d===1||d%5===0||d===N)svg+=`<text class="axis" x="${x+bw/2}" y="${H-7}" text-anchor="middle">${d}</text>`;
+  }
+  $('#chart').innerHTML=svg+'</svg>';
+  $('#chartTip').textContent=list.length?'Chạm vào cột để xem chi tiết':'Tháng này chưa có dữ liệu';
+}
+function fillSettings(){
+  $('#setRate').value=state.settings.rate;$('#setPayDay').value=state.settings.payDay;
+  const c=state.syncCfg||{};
+  $('#syUrl').value=c.url||'';$('#syKey').value=c.key||'';$('#syVault').value=c.vault||'';
+  $('#syDev').textContent='Thiết bị này: '+DEVNAME;
+  $('#deskCard').hidden=!DESK;
+  $('#deskOn').checked=!!state.desk.on;
+  setSyncStatus();
+}
+function render(){
+  if(page==='home')renderHome();
+  else if(page==='debt')renderDebt();
+  else if(page==='history')renderHistory();
+  else if(page==='stats')renderStats();
+  if(page!=='home')timerUI();
+}
+async function refresh(){await loadAll();render();}
+async function changed(){await refresh();notify();schedulePush();}
+function go(p){
+  page=p;
+  $$('.page').forEach(s=>s.classList.toggle('active',s.id==='page-'+p));
+  $$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.page===p));
+  if(p==='settings')fillSettings();
+  render();window.scrollTo(0,0);
+}
+
+/* ========== Thao tác ========== */
+async function guard(fn){if(busy)return;busy=true;try{await fn();}catch(e){fail(e);}finally{busy=false;}}
+
+$('#btnStart').onclick=()=>guard(async()=>{
+  const r=await startSession();
+  toast(r.already?'Đang có một phiên chơi chạy rồi':'Bắt đầu tính giờ ▶');
+  await changed();
+});
+async function doEnd(endTs){
+  closeModal();
+  const r=await endSession(endTs);
+  if(r.none)toast('Không có phiên nào đang chạy');
+  else if(r.tooShort)toast('Phiên dưới 1 giây, đã bỏ qua');
+  else toast(`Đã lưu: ${fmtDur(r.seconds)} · ${fmtMoney(r.amount)}`);
+  state.gap=null;await changed();
+}
+$('#btnStop').onclick=()=>{
+  const a=state.active;if(!a)return;
+  if(!a.auto&&(Date.now()-a.start)/1000>LONG_SEC)return endPicker();
+  guard(()=>doEnd());
+};
+function endPicker(){
+  const a=state.active;if(!a)return;
+  const now=Date.now();
+  const opt=(ts,label)=>{const sec=Math.max(0,Math.round((ts-a.start)/1000));return `<button class="opt" data-end="${ts}"><b>${label}</b><span>${fmtDT(ts)} · ${fmtDur(sec)} · ${fmtMoney(calcAmount(sec,a.rate))}</span></button>`;};
+  let h=`<h3>Chọn giờ kết thúc</h3><p class="mut">Phiên bắt đầu lúc ${fmtDT(a.start)}.</p>`+opt(now,'Kết thúc ngay bây giờ');
+  const g=state.gap;
+  if(g&&g.from>a.start&&g.from<now)h+=opt(g.from,g.foreign?'Lần cuối máy kia báo tín hiệu':'Lần cuối app còn mở');
+  h+=`<label>HOẶC CHỌN GIỜ KHÁC</label><input type="datetime-local" id="endCustom" min="${toLocalInput(a.start)}" max="${toLocalInput(now)}" value="${toLocalInput(now)}">
+  <div class="mut" id="endPrev" style="margin-top:8px"></div>
+  <button class="btn primary wide" id="endCustomBtn">KẾT THÚC LÚC NÀY</button><button class="btn ghost wide" id="endCancel">Quay lại</button>`;
+  openModal(h);
+  const prev=()=>{const ts=new Date($('#endCustom').value).getTime();if(!isFinite(ts)||ts<a.start||ts>Date.now()+60000){$('#endPrev').textContent='Giờ không hợp lệ';return null;}const sec=Math.round((ts-a.start)/1000);$('#endPrev').textContent=`${fmtDur(sec)} · ${fmtMoney(calcAmount(sec,a.rate))}`;return ts;};
+  prev();$('#endCustom').oninput=prev;
+  $$('#sheet [data-end]').forEach(b=>b.onclick=()=>guard(()=>doEnd(+b.dataset.end)));
+  $('#endCustomBtn').onclick=()=>{const ts=prev();if(ts)guard(()=>doEnd(Math.min(ts,Date.now())));};
+  $('#endCancel').onclick=closeModal;
+}
+$('#btnEndAt').onclick=endPicker;
+$('#btnCancel').onclick=()=>{
+  openModal(`<h3>Hủy phiên đang chạy?</h3><p class="mut">Phiên này sẽ bị bỏ, <b>không tính tiền</b> và không lưu vào lịch sử.</p><button class="btn danger wide" id="cOk">HỦY PHIÊN</button><button class="btn ghost wide" id="cNo">Giữ phiên</button>`);
+  $('#cNo').onclick=closeModal;
+  $('#cOk').onclick=()=>guard(async()=>{closeModal();await cancelActive();state.gap=null;toast('Đã hủy phiên');await changed();});
+};
+$('#btnManual').onclick=()=>{
+  const now=Date.now();
+  openModal(`<h3>Thêm buổi chơi thủ công</h3>
+  <label style="margin-top:6px">NGÀY BẮT ĐẦU</label><input type="date" id="mDate" value="${toLocalInput(now-3600000).slice(0,10)}" max="${toLocalInput(now).slice(0,10)}">
+  <div class="two"><div><label>GIỜ BẮT ĐẦU</label><input type="time" id="mStart" value="${toLocalInput(now-3600000).slice(11)}"></div>
+  <div><label>GIỜ KẾT THÚC</label><input type="time" id="mEnd" value="${toLocalInput(now).slice(11)}"></div></div>
+  <div class="mut" id="mPrev" style="margin-top:10px"></div>
+  <button class="btn primary wide" id="mOk">LƯU BUỔI CHƠI</button><button class="btn ghost wide" id="mNo">Hủy</button>`);
+  const calc=()=>{
+    const d=$('#mDate').value,s=$('#mStart').value,e=$('#mEnd').value;
+    if(!d||!s||!e)return{err:'Hãy nhập đủ ngày và giờ.'};
+    const st=new Date(d+'T'+s+':00').getTime();let en=new Date(d+'T'+e+':00').getTime();
+    if(!isFinite(st)||!isFinite(en))return{err:'Thời gian không hợp lệ.'};
+    let over=false;if(en<=st){en+=86400000;over=true;}
+    if(en>Date.now())return{err:'Giờ kết thúc không được ở tương lai.'};
+    return{st,en,over};
+  };
+  const prev=()=>{const c=calc();if(c.err){$('#mPrev').textContent=c.err;return;}const sec=Math.round((c.en-c.st)/1000);$('#mPrev').textContent=`${fmtDur(sec)} · ${fmtMoney(calcAmount(sec,state.settings.rate))}${c.over?' (qua nửa đêm)':''}`;};
+  prev();['mDate','mStart','mEnd'].forEach(i=>$('#'+i).oninput=prev);
+  $('#mNo').onclick=closeModal;
+  $('#mOk').onclick=()=>guard(async()=>{
+    const c=calc();if(c.err)return toast(c.err,'err');
+    const r=await addManual(c.st,c.en);
+    if(r.err)return toast(r.err,'err');
+    closeModal();toast(`Đã thêm: ${fmtDur(r.seconds)} · ${fmtMoney(r.amount)}`);await changed();
+  });
+};
+$('#btnPay').onclick=()=>{
+  const un=state.sessions.filter(s=>!s.paid);if(!un.length)return;
+  openModal(`<h3>Thanh toán công nợ</h3><div class="lbl" style="text-align:center">Tổng số tiền cần trả</div><div class="payTotal">${fmtMoney(sum(un,'amount'))}</div>
+  <p class="mut" style="text-align:center">${un.length} buổi · ${fmtHM(sum(un,'seconds'))} (${fmtHrs(sum(un,'seconds'))})</p>
+  ${state.active?'<p class="warn">Phiên đang chạy chưa được tính vào lần thanh toán này.</p>':''}
+  <button class="btn primary wide" id="pOk">XÁC NHẬN ĐÃ THANH TOÁN</button><button class="btn ghost wide" id="pNo">Hủy</button>`);
+  $('#pNo').onclick=closeModal;
+  $('#pOk').onclick=()=>guard(async()=>{
+    const r=await confirmPayment();closeModal();
+    toast(r?`Đã ghi nhận thanh toán ${fmtMoney(r.amount)} ✅`:'Không có công nợ để thanh toán');
+    await changed();
+  });
+};
+$('#btnSaveSet').onclick=()=>guard(async()=>{
+  const rate=Number($('#setRate').value),pd=Math.round(Number($('#setPayDay').value));
+  if(!isFinite(rate)||rate<=0||rate>10000000)return toast('Giá tiền không hợp lệ','err');
+  if(!isFinite(pd)||pd<1||pd>31)return toast('Ngày lãnh lương phải từ 1 đến 31','err');
+  await saveSettings({rate,payDay:pd});toast('Đã lưu cài đặt ✅');await changed();fillSettings();
+});
+$('#btnExport').onclick=()=>{download(`huy-playtime-${dayKey(Date.now())}.json`,JSON.stringify(exportObj(),null,2));toast('Đã xuất file JSON');};
+$('#btnCopy').onclick=async()=>{toast((await copyText(JSON.stringify(exportObj())))?'Đã sao chép dữ liệu JSON':'Không sao chép được, hãy dùng nút Xuất','');};
+function confirmImport(text){
+  openModal(`<h3>Khôi phục dữ liệu?</h3><p class="mut">Toàn bộ <b>lịch sử chơi và thanh toán hiện tại sẽ được thay thế</b> bằng dữ liệu trong bản sao lưu (kể cả trên các thiết bị đang đồng bộ). Phiên đang chạy (nếu có) không bị ảnh hưởng.</p><button class="btn danger wide" id="iOk">KHÔI PHỤC</button><button class="btn ghost wide" id="iNo">Hủy</button>`);
+  $('#iNo').onclick=closeModal;
+  $('#iOk').onclick=()=>guard(async()=>{
+    try{const r=await importData(text);closeModal();toast(`Đã khôi phục ${r.sessions} buổi, ${r.payments} lần thanh toán ✅`);await changed();fillSettings();}
+    catch(e){closeModal();fail(e);}
+  });
+}
+$('#btnImport').onclick=()=>$('#fileIn').click();
+$('#fileIn').onchange=e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  const r=new FileReader();r.onload=()=>confirmImport(String(r.result));r.onerror=()=>toast('Không đọc được file','err');r.readAsText(f);
+};
+$('#btnPaste').onclick=()=>{
+  openModal(`<h3>Dán dữ liệu JSON</h3><textarea id="pasteTa" placeholder="Dán nội dung đã sao chép vào đây"></textarea><button class="btn primary wide" id="pgOk">TIẾP TỤC</button><button class="btn ghost wide" id="pgNo">Hủy</button>`);
+  $('#pgNo').onclick=closeModal;
+  $('#pgOk').onclick=()=>{const v=$('#pasteTa').value.trim();if(!v)return toast('Chưa dán nội dung','err');confirmImport(v);};
+};
+$('#btnWipe').onclick=()=>{
+  openModal(`<h3>Xóa toàn bộ dữ liệu?</h3><p class="mut">Sẽ xóa <b>mọi buổi chơi, lịch sử thanh toán và phiên đang chạy</b>${cfgOn()?', <b>cả trên đám mây và các thiết bị đang đồng bộ</b>':''}. Không thể hoàn tác. Nên xuất file JSON trước. Cài đặt giá/ngày lương được giữ lại.</p><label>GÕ “XOA” ĐỂ XÁC NHẬN</label><input id="wipeIn" autocomplete="off" autocapitalize="characters"><button class="btn danger wide" id="wOk">XÓA TẤT CẢ</button><button class="btn ghost wide" id="wNo">Hủy</button>`);
+  $('#wNo').onclick=closeModal;
+  $('#wOk').onclick=()=>guard(async()=>{
+    if($('#wipeIn').value.trim().toUpperCase()!=='XOA')return toast('Bạn chưa gõ đúng “XOA”','err');
+    await wipeAll();
+    closeModal();state.gap=null;toast('Đã xóa dữ liệu');await changed();
+  });
+};
+
+/* ----- Giao diện đồng bộ ----- */
+const readSyncForm=()=>({url:$('#syUrl').value.trim().replace(/\/+$/,''),key:$('#syKey').value.trim(),vault:$('#syVault').value.trim()});
+async function connectSync(c){
+  if(!/^https:\/\/.+/.test(c.url))throw new Error('URL phải bắt đầu bằng https://');
+  if(c.key.length<20)throw new Error('Thiếu khóa (anon / publishable key)');
+  if(c.vault.length<16)throw new Error('Mã đồng bộ phải từ 16 ký tự (bấm “Tạo mã mới”)');
+  const old=state.syncCfg;state.syncCfg=c;
+  try{await rpc('hp_pull',{p_vault:c.vault,p_since:9007199254740000});}
+  catch(e){state.syncCfg=old;throw new Error(friendlyErr(e));}
+  await tx(['kv'],'readwrite',async t=>{const kv=t.objectStore('kv');await rq(kv.put(c,'sync'));await rq(kv.put({since:0},'syncState'));});
+  await markAllDirty();
+  SYNC.err='';await loadAll();render();fillSettings();
+  syncNow();
+}
+$('#syGen').onclick=()=>{
+  const a=new Uint8Array(24);crypto.getRandomValues(a);
+  const al='abcdefghjkmnpqrstuvwxyz23456789';
+  $('#syVault').value=[...a].map(x=>al[x%al.length]).join('');
+};
+$('#sySave').onclick=()=>guard(async()=>{await connectSync(readSyncForm());toast('Đã kết nối đồng bộ ✅');});
+$('#syNow').onclick=()=>{if(!cfgOn())return toast('Chưa kết nối','err');syncNow().then(()=>toast(SYNC.err?'Lỗi: '+SYNC.err:'Đã đồng bộ ✅',SYNC.err?'err':''));};
+$('#syOff').onclick=()=>guard(async()=>{
+  await tx(['kv'],'readwrite',async t=>{const kv=t.objectStore('kv');await rq(kv.delete('sync'));await rq(kv.delete('syncState'));});
+  state.syncCfg=null;SYNC.err='';fillSettings();toast('Đã ngắt kết nối (dữ liệu trên máy được giữ)');
+});
+$('#syCopy').onclick=async()=>{
+  const c=state.syncCfg;if(!c)return toast('Hãy kết nối trước','err');
+  const code='HP1:'+btoa(JSON.stringify({u:c.url,k:c.key,v:c.vault}));
+  toast((await copyText(code))?'Đã sao chép mã ghép nối. Dán vào thiết bị còn lại.':'Không sao chép được','');
+};
+$('#syPaste').onclick=()=>{
+  openModal(`<h3>Dán mã ghép nối</h3><p class="mut">Dán mã đã sao chép từ thiết bị đã kết nối (bắt đầu bằng HP1:).</p><textarea id="pairTa" placeholder="HP1:..."></textarea><button class="btn primary wide" id="prOk">KẾT NỐI</button><button class="btn ghost wide" id="prNo">Hủy</button>`);
+  $('#prNo').onclick=closeModal;
+  $('#prOk').onclick=()=>guard(async()=>{
+    const v=$('#pairTa').value.trim();
+    if(v.indexOf('HP1:')!==0)throw new Error('Mã không đúng định dạng');
+    let o;try{o=JSON.parse(atob(v.slice(4)));}catch(_){throw new Error('Mã bị lỗi, hãy sao chép lại');}
+    closeModal();await connectSync({url:o.u,key:o.k,vault:o.v});toast('Đã kết nối đồng bộ ✅');
+  });
+};
+$('#syHelp').onclick=()=>{
+  openModal(`<h3>Cài đặt Supabase (miễn phí)</h3>
+  <ol class="mut" style="padding-left:18px;margin:8px 0">
+  <li>Vào <b>supabase.com</b> → đăng ký → <b>New project</b> (chọn vùng Singapore, đặt mật khẩu bất kỳ).</li>
+  <li>Mở <b>SQL Editor</b> → New query → dán đoạn SQL bên dưới → bấm <b>Run</b>.</li>
+  <li>Vào <b>Project Settings → API</b>: chép <b>Project URL</b> và khóa <b>anon</b> (hoặc <b>publishable</b>) key.</li>
+  <li>Quay lại app: dán URL và key, bấm <b>Tạo mã mới</b>, rồi <b>Lưu &amp; kết nối</b>.</li>
+  <li>Thiết bị còn lại: ở đây bấm <b>Sao chép mã ghép nối</b>, sang đó bấm <b>Dán mã ghép nối</b>.</li></ol>
+  <textarea id="sqlTa" readonly></textarea>
+  <button class="btn primary wide" id="sqlCopy">SAO CHÉP SQL</button><button class="btn ghost wide" id="sqlClose">Đóng</button>`);
+  $('#sqlTa').value=SQL_TEXT;
+  $('#sqlClose').onclick=closeModal;
+  $('#sqlCopy').onclick=async()=>toast((await copyText(SQL_TEXT))?'Đã sao chép SQL':'Không sao chép được, hãy chọn và sao chép thủ công');
+};
+$('#deskOn').onchange=()=>guard(async()=>{
+  const on=$('#deskOn').checked;
+  await tx(['kv'],'readwrite',async t=>{await rq(t.objectStore('kv').put({on},'desk'));});
+  state.desk={on};
+  if(DESK){try{await DESK.setAutoLaunch(on);}catch(_){}}
+  if(on)await desktopRecover();
+  await changed();
+});
+
+/* ========== Sự kiện chung ========== */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-more],[data-del],[data-tab],[data-filter],[data-day],[data-page]');
+  if(!t)return;
+  if(t.dataset.page)return go(t.dataset.page);
+  if(t.dataset.more){limits[t.dataset.more]=(limits[t.dataset.more]||50)+50;return render();}
+  if(t.dataset.tab){debtTab=t.dataset.tab;return render();}
+  if(t.dataset.filter){histFilter=t.dataset.filter;return render();}
+  if(t.dataset.day){
+    const d=+t.dataset.day,c=chartData;
+    $('#chartTip').textContent=`Ngày ${pad(d)}/${pad(c.m)}: ${fmtMoney(c.money[d])} · ${fmtHM(c.secs[d])}`;return;
+  }
+  if(t.dataset.del){
+    const id=t.dataset.del;
+    openModal(`<h3>Xóa buổi chơi này?</h3><p class="mut">Buổi chơi chưa thanh toán sẽ bị xóa và không còn tính vào công nợ.</p><button class="btn danger wide" id="xOk">XÓA</button><button class="btn ghost wide" id="xNo">Giữ lại</button>`);
+    $('#xNo').onclick=closeModal;
+    $('#xOk').onclick=()=>guard(async()=>{const r=await deleteSession(id);closeModal();if(r.err)toast(r.err,'err');else toast('Đã xóa buổi chơi');await changed();});
+  }
+});
+$('#hMonth').onchange=e=>{histMonth=e.target.value;render();};
+$('#hMonthClear').onclick=()=>{histMonth='';render();};
+$('#sMonth').onchange=e=>{statMonth=e.target.value;render();};
+
+let deferred=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('#btnInstall').hidden=false;});
+$('#btnInstall').onclick=async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice;}catch(_){}deferred=null;$('#btnInstall').hidden=true;};
+
+window.HuyPlaytime={calcAmount,nextPayDate,fmtMoney,fmtClock,fmtDur,fmtHM,
+  _t:{state,syncNow,flush,loadAll,render,desktopRecover,endSession,startSession,mergeSession,tx,rq,SYNC}};
+
+/* ========== Khởi động ========== */
+(async function init(){
+  try{db=await openDB();}
+  catch(e){const f=$('#fatal');f.hidden=false;f.innerHTML=`<h2>Không mở được kho dữ liệu</h2><p class="mut">${String(e.message||e)}</p><p class="mut">Hãy mở app bằng Chrome (không dùng chế độ ẩn danh) rồi thử lại.</p>`;return;}
+  db.onversionchange=()=>{db.close();location.reload();};
+  try{await ensureDev();await migrateIds();await loadAll();}catch(e){return fail(e);}
+  render();setSyncStatus();
+  setInterval(tick,250);
+  setInterval(()=>{if(state.active&&!document.hidden)heartbeat();else if(state.active&&DESK)heartbeat();},15000);
+  setInterval(()=>{if(cfgOn()&&(!document.hidden||DESK))syncNow().catch(()=>{});},10000);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)heartbeat();else{refresh().catch(fail);if(cfgOn())syncNow();}});
+  window.addEventListener('pagehide',heartbeat);
+  window.addEventListener('focus',()=>{refresh().catch(()=>{});if(cfgOn())syncNow();});
+  window.addEventListener('online',()=>{if(cfgOn())syncNow();});
+  if(bc)bc.onmessage=()=>refresh().catch(()=>{});
+  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+  if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('service-worker.js').catch(()=>{});
+  if(cfgOn())await Promise.race([syncNow(),sleep(4000)]).catch(()=>{});
+  if(DESK){try{await desktopSetup();}catch(e){console.error(e);}}
+  await refresh();notify();schedulePush();
+})();
+
+})();
+</script>
+</body>
+</html>
